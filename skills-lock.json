@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "project-foundation": {
+      "commit": "0560f9ff3bb5dcee53290d7260715e76ddb5b922",
+      "computedHash": "fe56075c387de7f9007b4abaa6491bbbe5790d655a1999aa0517d8e1ef978ce2",
+      "skillPath": "skills/project-foundation/SKILL.md",
+      "source": "bhoudebert/project-foundation",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
