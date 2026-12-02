@@ -1,0 +1,16 @@
+# Optional module: run Open WebUI on the host network.
+# For hosts whose firewall blocks containers from reaching the host's Ollama (NixOS by default).
+# With it, set in .env:
+#   OLLAMA_BASE_URL=http://127.0.0.1:11434
+#   BRIDGE_URL=http://127.0.0.1:8787/v1      (only with compose.claude.yaml)
+services:
+  open-webui:
+    network_mode: host
+    ports: !reset []
+    extra_hosts: !reset []
+    environment:
+      PORT: ${OPEN_WEBUI_PORT:-3080}
+      # Do not listen on every interface of the host.
+      HOST: 127.0.0.1
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${PORT}/health"]

@@ -1,0 +1,24 @@
+# Optional module: Claude as a backend, through claude-bridge (OpenAI-compatible).
+# Enable with COMPOSE_FILE=compose.yaml:compose.claude.yaml in .env.
+services:
+  claude-bridge:
+    build: services/claude-bridge
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BRIDGE_PORT:-8787}:8787"
+    environment:
+      # One of the two. The token comes from `claude setup-token`; an API key is the right choice
+      # for anything shared with colleagues.
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      BRIDGE_API_KEY: ${BRIDGE_API_KEY:?set BRIDGE_API_KEY in .env}
+      BRIDGE_MODELS: ${CLAUDE_MODELS:-claude-sonnet-5-5,claude-haiku-5-5}
+
+  open-webui:
+    depends_on:
+      claude-bridge:
+        condition: service_healthy
+    environment:
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URLS: ${BRIDGE_URL:-http://claude-bridge:8787/v1}
+      OPENAI_API_KEYS: ${BRIDGE_API_KEY}

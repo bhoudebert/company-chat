@@ -1,0 +1,61 @@
+# Open WebUI, talking to the host's Ollama. Add the Claude backend with compose.claude.yaml
+# (set COMPOSE_FILE in .env, see .env.example). Everything is configured from .env.
+name: company-chat
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:${OPEN_WEBUI_VERSION:-v0.13.4}
+    restart: unless-stopped
+    ports:
+      - "${OPEN_WEBUI_PORT:-3080}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      WEBUI_NAME: "${COMPANY_NAME:-Northwind Robotics} Assistant"
+      WEBUI_URL: "http://localhost:${OPEN_WEBUI_PORT:-3080}"
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?set WEBUI_SECRET_KEY in .env}
+      # Headless first admin: the seed script signs in with it.
+      WEBUI_ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      WEBUI_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      WEBUI_ADMIN_NAME: ${ADMIN_NAME:-Admin}
+      ENABLE_SIGNUP: ${ENABLE_SIGNUP:-true}
+      DEFAULT_USER_ROLE: ${DEFAULT_USER_ROLE:-pending}
+      DEFAULT_MODELS: ${DEFAULT_MODEL:-company-assistant-local}
+
+      # Local models
+      ENABLE_OLLAMA_API: "true"
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+
+      # RAG: embeddings from Ollama, vector store is Open WebUI's built-in Chroma.
+      RAG_EMBEDDING_ENGINE: ollama
+      RAG_EMBEDDING_MODEL: ${EMBEDDING_MODEL:-embeddinggemma}
+      RAG_OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      RAG_TOP_K: ${RAG_TOP_K:-5}
+      CHUNK_SIZE: ${RAG_CHUNK_SIZE:-1000}
+      CHUNK_OVERLAP: ${RAG_CHUNK_OVERLAP:-150}
+
+      # Token economy: background tasks (titles, tags) run on a local model, never on Claude.
+      TASK_MODEL: ${TASK_MODEL:-qwen3:8b}
+      TASK_MODEL_EXTERNAL: ${TASK_MODEL:-qwen3:8b}
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_AUTOCOMPLETE_GENERATION: "false"
+
+      # Keep it an internal, professional tool.
+      ENABLE_WEB_SEARCH: "false"
+      ENABLE_IMAGE_GENERATION: "false"
+      ENABLE_CODE_INTERPRETER: "false"
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_EVALUATION_ARENA_MODELS: "false"
+      ENABLE_OPENAI_API: ${ENABLE_OPENAI_API:-false}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  open-webui:
