@@ -59,9 +59,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version-file: "services/claude-bridge/.python-version"
+      - uses: astral-sh/setup-uv@v10
+      - run: uv tool install ruff
       - run: uv sync
       - name: Quality gate
-        run: uv run ruff check . && uv run ruff format --check . && uv run pytest
+        run: ruff check . && ruff format --check . && uv run pytest
 
   quality-owui:
     name: owui (Python)
@@ -77,9 +79,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version-file: "owui/.python-version"
+      - uses: astral-sh/setup-uv@v10
+      - run: uv tool install ruff
       - run: uv sync
       - name: Quality gate
-        run: uv run ruff check . && uv run ruff format --check . && uv run pytest
+        run: ruff check . && ruff format --check . && uv run pytest
 
   commits:
     name: Conventional commits

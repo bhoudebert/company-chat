@@ -8,8 +8,8 @@
 #
 # Each gate runs from the component's folder, with the tools of its own stack.
 
-run_claude_bridge() { echo "==> claude-bridge (services/claude-bridge)"; (cd "services/claude-bridge" && uv run ruff check . && uv run ruff format --check . && uv run pytest); }
-run_owui() { echo "==> owui (owui)"; (cd "owui" && uv run ruff check . && uv run ruff format --check . && uv run pytest); }
+run_claude_bridge() { echo "==> claude-bridge (services/claude-bridge)"; (cd "services/claude-bridge" && ruff check . && ruff format --check . && uv run pytest); }
+run_owui() { echo "==> owui (owui)"; (cd "owui" && ruff check . && ruff format --check . && uv run pytest); }
 
 path_of() {
   case "$1" in

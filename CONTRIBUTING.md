@@ -22,8 +22,8 @@ This repository holds several components, each with its own stack:
 
 | Component | Path | Stack | Quality gate |
 | --------- | ---- | ----- | ------------ |
-| `claude-bridge` | `services/claude-bridge` | Python | `uv run ruff check . && uv run ruff format --check . && uv run pytest` |
-| `owui` | `owui` | Python | `uv run ruff check . && uv run ruff format --check . && uv run pytest` |
+| `claude-bridge` | `services/claude-bridge` | Python | `ruff check . && ruff format --check . && uv run pytest` |
+| `owui` | `owui` | Python | `ruff check . && ruff format --check . && uv run pytest` |
 
 ```bash
 sh scripts/setup-hooks.sh   # once per clone: the git hooks
@@ -33,12 +33,12 @@ sh scripts/quality.sh --changed      # only the components this branch changed
 # claude-bridge: Python, in services/claude-bridge/
 (cd services/claude-bridge && uv sync)   # set up
 (cd services/claude-bridge && uv run pytest)   # tests
-(cd services/claude-bridge && uv run ruff check . && uv run ruff format --check . && uv run pytest)   # gate
+(cd services/claude-bridge && ruff check . && ruff format --check . && uv run pytest)   # gate
 
 # owui: Python, in owui/
 (cd owui && uv sync)   # set up
 (cd owui && uv run pytest)   # tests
-(cd owui && uv run ruff check . && uv run ruff format --check . && uv run pytest)   # gate
+(cd owui && ruff check . && ruff format --check . && uv run pytest)   # gate
 ```
 
 `sh scripts/quality.sh --changed` is the gate for what your branch touched, and what the pre-push hook runs; CI runs the

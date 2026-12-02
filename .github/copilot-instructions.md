@@ -4,8 +4,8 @@ The full rules are in `AGENTS.md` (read it). This is the short form, for tools t
 read only this file, such as code review; it must stay under about 4,000 characters.
 
 - A monorepo; each component has its own stack and gate (`sh scripts/quality.sh --changed` runs those a branch changed):
-- `claude-bridge` (Python) in `services/claude-bridge/`: gate `uv run ruff check . && uv run ruff format --check . && uv run pytest`, run from that folder.
-- `owui` (Python) in `owui/`: gate `uv run ruff check . && uv run ruff format --check . && uv run pytest`, run from that folder.
+- `claude-bridge` (Python) in `services/claude-bridge/`: gate `ruff check . && ruff format --check . && uv run pytest`, run from that folder.
+- `owui` (Python) in `owui/`: gate `ruff check . && ruff format --check . && uv run pytest`, run from that folder.
 - Commit scopes are the component names, or `deps`, `docs`, `ci`, `release`.
 - Never commit to `main`. Before the first edit run `git branch --show-current`: on `main`, create a branch (`feat/`, `fix/`, `docs/`, `chore/`) first without asking; on another branch, ask once if it is the right place. Then commit, push the branch, open a pull request, never merge it.
 - Commits and pull request titles follow Conventional Commits: `type(scope): subject`, types `feat fix perf refactor docs test build ci chore style revert`, imperative subject, header at most 100 characters, one concern per commit.

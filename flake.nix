@@ -20,12 +20,19 @@
         default = pkgs.mkShell {
           packages = with pkgs; [
             git
+            gnumake
+            openssl
             gh
             jq
             python313
             ruff
             uv
           ];
+          # NixOS cannot run the generic-linux Pythons uv downloads: use the shell's python313.
+          env = {
+            UV_PYTHON_DOWNLOADS = "never";
+            UV_PYTHON = "${pkgs.python313}/bin/python3";
+          };
         };
       });
     };
