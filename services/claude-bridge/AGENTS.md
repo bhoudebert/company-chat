@@ -8,14 +8,18 @@ doing) are in the root `AGENTS.md`; this file adds what is specific to this comp
 ```
 uv sync      # set up
 uv run pytest       # tests
-uv run ruff check .       # lint
-uv run ruff format .     # format
-uv run ruff check . && uv run ruff format --check . && uv run pytest    # the gate: it must pass before you push
+ruff check .       # lint
+ruff format .     # format
+ruff check . && ruff format --check . && uv run pytest    # the gate: it must pass before you push
 ```
 
 ## Conventions
 
-<!-- What a newcomer would get wrong in this component: layering, error handling, naming, what must never be done. -->
+- `convert.py` (pure, OpenAI → prompt), `backend.py` (the only code touching the SDK), `app.py` (HTTP). Tests use a fake
+  backend: never call Claude in a test.
+- Claude runs chat-only: `tools=[]`, `setting_sources=[]`, `max_turns=1`. Do not give it tools or a filesystem.
+- Errors during a stream are sent as text in the stream, then `[DONE]`: Open WebUI shows them instead of hanging.
+- The SDK's bundled CLI is a generic-linux binary: it runs in the container, not on a NixOS host (`BRIDGE_CLI_PATH`).
 
 - Commit scope: `claude-bridge`.
 - Keep this component's tests next to its code; never call a paid or external service for real.
