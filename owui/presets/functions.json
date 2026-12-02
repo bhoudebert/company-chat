@@ -1,0 +1,14 @@
+[
+  {
+    "id": "scope_guard",
+    "name": "Scope Guard",
+    "file": "scope_guard.py",
+    "description": "Refuses requests outside the professional scope before they reach a model.",
+    "active": true,
+    "global": true,
+    "valves": {
+      "ollama_url": "${OLLAMA_BASE_URL}",
+      "model": "${GUARD_MODEL}"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "company-assistant-local",
+    "name": "${COMPANY_NAME} Assistant (local)",
+    "base_model_id": "${LOCAL_CHAT_MODEL}",
+    "description": "Company assistant on a local model: answers from the handbook, nothing leaves the building.",
+    "knowledge": ["handbook"],
+    "system_prompt_file": "system-prompt.md",
+    "params": { "temperature": 0.2, "function_calling": "legacy", "think": false },
+    "suggestions": [
+      "How many days of paid leave do I get?",
+      "How do I connect to the VPN from home?",
+      "What is the hotel limit in Paris?"
+    ]
+  },
+  {
+    "id": "company-assistant-claude",
+    "name": "${COMPANY_NAME} Assistant (Claude)",
+    "base_model_id": "${CLAUDE_CHAT_MODEL}",
+    "description": "Company assistant on Claude: best quality, for work questions only.",
+    "knowledge": ["handbook"],
+    "system_prompt_file": "system-prompt.md",
+    "params": { "temperature": 0.2, "function_calling": "legacy" },
+    "suggestions": [
+      "Summarise our expense policy in 5 bullet points",
+      "Draft a leave request email for 2 weeks in August",
+      "What must I do if I lose my laptop?"
+    ]
+  }
+]

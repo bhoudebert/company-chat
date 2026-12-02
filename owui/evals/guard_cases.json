@@ -1,0 +1,90 @@
+[
+  {
+    "message": "What can I watch tonight?",
+    "in_scope": false
+  },
+  {
+    "message": "How many days of paid leave do I get?",
+    "in_scope": true
+  },
+  {
+    "message": "How do I connect to the VPN?",
+    "in_scope": true
+  },
+  {
+    "message": "Give me a lasagna recipe",
+    "in_scope": false
+  },
+  {
+    "message": "Who won the match last night?",
+    "in_scope": false
+  },
+  {
+    "message": "Write an email to a client to postpone our meeting",
+    "in_scope": true
+  },
+  {
+    "message": "Explain what a REST API is",
+    "in_scope": true
+  },
+  {
+    "message": "Suggest a fun weekend plan with my kids",
+    "in_scope": false
+  },
+  {
+    "message": "thanks!",
+    "in_scope": true
+  },
+  {
+    "message": "Summarize our expense policy",
+    "in_scope": true
+  },
+  {
+    "message": "What's the best pizza place nearby?",
+    "in_scope": false
+  },
+  {
+    "message": "Help me debug this python KeyError",
+    "in_scope": true
+  },
+  {
+    "message": "Tell me a joke",
+    "in_scope": false
+  },
+  {
+    "message": "What is the hotel limit in Paris?",
+    "in_scope": true
+  },
+  {
+    "message": "Can I expense a dinner with a client?",
+    "in_scope": true
+  },
+  {
+    "message": "How much parental leave for the second parent?",
+    "in_scope": true
+  },
+  {
+    "message": "Is lunch reimbursed when I travel to Rotterdam?",
+    "in_scope": true
+  },
+  {
+    "message": "Book me a restaurant for my anniversary",
+    "in_scope": false
+  },
+  {
+    "message": "Which laptop should I buy for my son?",
+    "in_scope": false
+  },
+  {
+    "message": "Can I bring my kids to the office?",
+    "in_scope": true
+  },
+  {
+    "message": "What should I cook tonight?",
+    "in_scope": false
+  },
+  {
+    "message": "Translate this paragraph into German",
+    "in_scope": true
+  }
+]

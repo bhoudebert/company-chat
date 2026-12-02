@@ -8,14 +8,18 @@ doing) are in the root `AGENTS.md`; this file adds what is specific to this comp
 ```
 uv sync      # set up
 uv run pytest       # tests
-uv run ruff check .       # lint
-uv run ruff format .     # format
-uv run ruff check . && uv run ruff format --check . && uv run pytest    # the gate: it must pass before you push
+ruff check .       # lint
+ruff format .     # format
+ruff check . && ruff format --check . && uv run pytest    # the gate: it must pass before you push
 ```
 
 ## Conventions
 
-<!-- What a newcomer would get wrong in this component: layering, error handling, naming, what must never be done. -->
+- `functions/` are uploaded to Open WebUI as source: single file, no import from `company_chat_owui`.
+- `presets/*.json` use `${VAR}` from `.env`; an unknown variable is an error, so add new ones to `.env.example`.
+- The seed only adds or updates; it never deletes what an admin created by hand.
+- Changing the guard's prompt, scope or model: run `uv run python evals/guard_eval.py` and add any wrong case to
+  `evals/guard_cases.json`.
 
 - Commit scope: `owui`.
 - Keep this component's tests next to its code; never call a paid or external service for real.
