@@ -17,8 +17,8 @@ follows from idea to release, and `docs/adr/` why it is shaped this way.
 
 | Component | Path | Stack | Quality gate |
 | --------- | ---- | ----- | ------------ |
-| `claude-bridge` | `services/claude-bridge` | Python | `uv run ruff check . && uv run ruff format --check . && uv run pytest` |
-| `owui` | `owui` | Python | `uv run ruff check . && uv run ruff format --check . && uv run pytest` |
+| `claude-bridge` | `services/claude-bridge` | Python | `ruff check . && ruff format --check . && uv run pytest` |
+| `owui` | `owui` | Python | `ruff check . && ruff format --check . && uv run pytest` |
 
 Each component has its own `AGENTS.md` in its folder with its commands and conventions; an agent working inside a
 component reads that file too, and the rules below hold everywhere. A change that spans components says so in its commit
@@ -95,8 +95,16 @@ then the edit is already done. The check above comes first.
 
 ## Code conventions
 
-<!-- Fill in the conventions that are not obvious from the code: layering, error handling,
-     naming, where things live, what must never be done. Keep it to what a newcomer would get wrong. -->
+- Open WebUI is configured as code. Never document a manual admin-UI step as the way to do something: add it to
+  `owui/presets/` and `owui` seed, and keep `make seed` idempotent.
+- `owui/functions/*.py` are Open WebUI functions: each file is uploaded as source and must stay a single, self-contained
+  module (imports limited to what the Open WebUI image provides: pydantic, httpx...).
+- Model presets that use knowledge set `"function_calling": "legacy"`: Open WebUI v0.13 otherwise gives knowledge to the
+  model as tools, and neither claude-bridge nor small local models handle that.
+- Open WebUI v0.13 checks read access on a preset's base model too: the seed registers each base model, hidden.
+- Never send a request to Claude that the guard would refuse, and never move background tasks (titles, tags) onto Claude.
+- Configuration lives in `.env` (documented in `.env.example`); a new variable goes in both, with its default.
+- On NixOS use `nix develop`: uv's downloaded Pythons and pip's `ruff` binary cannot run there, so `ruff` comes from PATH.
 
 - Stacks and layout: see the components table above; each component keeps its own tests next to its code.
 - Commit scopes are the component names (`feat(api): ...`), or `deps`, `docs`, `ci`, `release` for the rest.
@@ -110,12 +118,12 @@ sh scripts/quality.sh --changed      # only the components this branch changed
 # claude-bridge: Python, in services/claude-bridge/
 (cd services/claude-bridge && uv sync)   # set up
 (cd services/claude-bridge && uv run pytest)   # tests
-(cd services/claude-bridge && uv run ruff check . && uv run ruff format --check . && uv run pytest)   # gate
+(cd services/claude-bridge && ruff check . && ruff format --check . && uv run pytest)   # gate
 
 # owui: Python, in owui/
 (cd owui && uv sync)   # set up
 (cd owui && uv run pytest)   # tests
-(cd owui && uv run ruff check . && uv run ruff format --check . && uv run pytest)   # gate
+(cd owui && ruff check . && ruff format --check . && uv run pytest)   # gate
 sh scripts/setup-hooks.sh   # install the git hooks (once per clone)
 nix develop              # the toolchains of every component (or direnv allow)
 ```

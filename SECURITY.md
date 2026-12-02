@@ -8,7 +8,14 @@ remove it from the history.
 
 ## What this project reaches
 
-<!-- List the external services, files and ports the software touches, so a reviewer can judge the attack surface. -->
+- **Open WebUI** on port 3080 (`OPEN_WEBUI_PORT`); bound to 127.0.0.1 with `compose.hostnet.yaml`. Accounts need an
+  admin's approval. Its data (users, chats, uploaded files, vectors) is in the `open-webui` Docker volume.
+- **Ollama** on the host (11434): embeddings, the guard's classifier, background tasks and the local assistant.
+- **claude-bridge** on 127.0.0.1:8787, protected by `BRIDGE_API_KEY`; it calls Anthropic's API with
+  `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`. Claude runs without tools or filesystem access.
+- Secrets in `.env`: `WEBUI_SECRET_KEY`, `ADMIN_PASSWORD`, `BRIDGE_API_KEY`, the Claude token or key.
+- Prompts and retrieved document excerpts sent to the Claude assistant leave the machine; the local assistant keeps
+  everything on the host. Do not index Confidential or Restricted documents in a collection the Claude assistant uses.
 
 ## Reporting a vulnerability
 
