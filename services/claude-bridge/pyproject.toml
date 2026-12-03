@@ -5,7 +5,7 @@ description = "OpenAI-compatible chat endpoint backed by the Claude Agent SDK, f
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "claude-agent-sdk==0.2.188",
+    "claude-agent-sdk==0.2.189",
     "fastapi>=0.165.0",
     "uvicorn[standard]>=0.55.0",
 ]
